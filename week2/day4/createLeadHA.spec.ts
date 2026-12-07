@@ -1,0 +1,23 @@
+//1. Create Lead
+import {test} from "@playwright/test"
+test("create Lead",async({page})=>{
+    await page.goto("https://login.salesforce.com/")
+    await page.getByRole('textbox',{name:'Email'}).fill('rajeshwarigowtham10@gmail.com')
+    await page.getByText('Continue',{exact:true}).click()
+    await page.getByLabel('Password for rajeshwarigowtham10@gmail.com').fill('Rajeshwari@0302')
+    await page.getByText('Log In',{exact:true}).click()
+    await page.getByTitle('App Launcher').click()
+    await page.getByText('View All').last().click()
+    // await page.getByText('Manage your sales process with accounts, leads, opportunities, and more',{exact:true}).first().click()
+    await page.locator('//a[@href="/lightning/app/06mg700000CmssVAAR"]').click()
+    await page.getByRole('link',{name:'Leads'}).click()
+    await page.locator("//button[contains(text(),'New')]").first().click()
+    await page.getByRole('combobox',{name:'salutation'}).click()
+    await page.getByTitle('Ms.').click()
+    await page.getByPlaceholder('Last Name').fill('Gowtham')
+    await page.getByRole('textbox',{name:'Company'}).fill('Cognizant')
+    // await page.getByRole('button',{name:'Save'}).nth(11).click()
+    await page.locator('//button[@name="SaveEdit"]').click()
+    await page.getByText('Ms. Gowtham').isVisible()
+    await page.close()
+})
